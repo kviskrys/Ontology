@@ -1,0 +1,67 @@
+Dotaz 1: Studenti zapsaní v konkrétním kurzu (Graph Data and Knowledge).
+	Vrátí jména studentů zapsaných do uni:GraphDataAndKnowledge.
+
+PREFIX uni:    <http://example.org/uni#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?student ?name
+WHERE {
+  ?student a uni:Student ;
+		   uni:enrolledIn uni:GraphDataAndKnowledge ;
+		   schema:name ?name .
+}
+ORDER BY ?name
+
+Očekávaný výsledek: Alice Novotná, Bob Dvořák
+
+
+
+Dotaz 2: Přehled kurzů, jejich učitelů a programu + univerzity
+	Vrátí pro každý kurz:
+	-název kurzu,
+	-počet kreditů,
+	-jméno učitele,
+	-název studijního programu,
+	-název univerzity.
+
+PREFIX uni:    <http://example.org/uni#>
+PREFIX schema: <https://schema.org/>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?course ?courseName ?credits ?teacherName ?programName ?universityName
+WHERE {
+  ?course a uni:Course ;
+		  uni:courseName ?courseName ;
+		  uni:hasCredits ?credits ;
+		  uni:taughtBy ?teacher ;
+		  uni:partOfProgram ?program ;
+		  uni:offeredBy ?university .
+
+  ?teacher a uni:Teacher ;
+		   schema:name ?teacherName .
+
+  ?program a uni:StudyProgram ;
+		   uni:programName ?programName .
+
+  ?university a uni:University ;
+			  uni:universityName ?universityName .
+}
+ORDER BY ?courseName
+
+Očekávaný výsledek: řádky pro „Databases I“ a „Graph Data and Knowledge“ včetně učitelů, kreditů, programu a univerzity
+
+
+	
+Dotaz 3: Kurzy, které učí konkrétní učitel (TeacherNovak):
+
+PREFIX uni:    <http://example.org/uni#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?course ?courseName
+WHERE {
+  uni:TeacherNovak uni:teaches ?course .
+  ?course uni:courseName ?courseName .
+}
+ORDER BY ?courseName
+
+Očekávaný výsledek: předmět Graph Data and Knowledge

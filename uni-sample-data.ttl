@@ -1,0 +1,73 @@
+@prefix uni:    <http://example.org/uni#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+
+#################################################################
+# University
+#################################################################
+
+uni:ExampleUniversity a uni:University ;
+  uni:universityName "Example University"@en ;
+  uni:country "Czech Republic"@en .
+
+#################################################################
+# Study Program
+#################################################################
+
+uni:InformaticsProgram a uni:StudyProgram ;
+  uni:programName "Informatics"@en ;
+  uni:requiredCredits 180 ;
+  uni:offeredAt uni:ExampleUniversity .
+
+#################################################################
+# Courses
+#################################################################
+
+uni:GraphDataAndKnowledge a uni:Course ;
+  uni:courseCode "4IZ441" ;
+  uni:courseName "Graph Data and Knowledge"@en ;
+  uni:hasCredits 6 ;
+  uni:partOfProgram uni:InformaticsProgram ;
+  uni:offeredBy uni:ExampleUniversity ;
+  uni:taughtBy uni:TeacherNovak .
+
+uni:Databases a uni:Course ;
+  uni:courseCode "4IZ210" ;
+  uni:courseName "Databases I"@en ;
+  uni:hasCredits 5 ;
+  uni:partOfProgram uni:InformaticsProgram ;
+  uni:offeredBy uni:ExampleUniversity ;
+  uni:taughtBy uni:TeacherSvobodova .
+
+#################################################################
+# Teachers
+#################################################################
+
+uni:TeacherNovak a uni:Teacher ;
+  schema:name "Jan Novák"@en ;
+  uni:employeeId "EMP001" ;
+  uni:academicTitle "Ph.D." ;
+  uni:teaches uni:GraphDataAndKnowledge .
+
+uni:TeacherSvobodova a uni:Teacher ;
+  schema:name "Petra Svobodová"@en ;
+  uni:employeeId "EMP002" ;
+  uni:academicTitle "Ph.D." ;
+  uni:teaches uni:Databases .
+
+#################################################################
+# Students
+#################################################################
+
+uni:StudentAlice a uni:Student ;
+  schema:name "Alice Novotná"@en ;
+  uni:studentId "S001" ;
+  uni:studyYear 2 ;
+  uni:enrolledIn uni:GraphDataAndKnowledge, uni:Databases .
+
+uni:StudentBob a uni:Student ;
+  schema:name "Bob Dvořák"@en ;
+  uni:studentId "S002" ;
+  uni:studyYear 3 ;
+  uni:enrolledIn uni:GraphDataAndKnowledge .
