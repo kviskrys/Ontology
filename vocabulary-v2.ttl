@@ -1,0 +1,214 @@
+@prefix : <http://example.org/uni#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@base <http://example.org/uni#> .
+
+<http://example.org/uni> rdf:type owl:Ontology ;
+                          owl:imports <https://raw.githubusercontent.com/kviskrys/Ontology/refs/heads/main/uni-sample-data-v2.ttl> .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://example.org/uni#programName
+:programName rdf:type owl:AnnotationProperty .
+
+
+###  https://schema.org/name
+schema:name rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/uni#enrolledIn
+:enrolledIn rdf:type owl:ObjectProperty ;
+            rdfs:domain :Student ;
+            rdfs:range :Course ;
+            rdfs:comment "Links a student to a course in which the student is enrolled."@en ;
+            rdfs:label "Enrolled in"@en .
+
+
+###  http://example.org/uni#offeredAt
+:offeredAt rdf:type owl:ObjectProperty ;
+           rdfs:domain :StudyProgram ;
+           rdfs:range :University ;
+           rdfs:comment "Links a study program to the university at which it is offered."@en ;
+           rdfs:label "Offered at"@en .
+
+
+###  http://example.org/uni#offeredBy
+:offeredBy rdf:type owl:ObjectProperty ;
+           rdfs:domain :Course ;
+           rdfs:range :University ;
+           rdfs:comment "Links a course to the university that offers it."@en ;
+           rdfs:label "Offered by"@en .
+
+
+###  http://example.org/uni#partOfProgram
+:partOfProgram rdf:type owl:ObjectProperty ;
+               rdfs:domain :Course ;
+               rdfs:range :StudyProgram ;
+               rdfs:comment "Links a course to the study program to which it belongs."@en ;
+               rdfs:label "Part of program"@en .
+
+
+###  http://example.org/uni#taughtBy
+:taughtBy rdf:type owl:ObjectProperty ;
+          rdfs:domain :Course ;
+          rdfs:range :Teacher ;
+          rdfs:comment "Links a course to the teacher responsible for teaching it."@en ;
+          rdfs:label "Taught by"@en .
+
+
+###  http://example.org/uni#teaches
+:teaches rdf:type owl:ObjectProperty ;
+         rdfs:domain :Teacher ;
+         rdfs:range :Course ;
+         rdfs:comment "Links a teacher to a course that the teacher teaches."@en ;
+         rdfs:label "Teaches"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/uni#academicTitle
+:academicTitle rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Teacher ;
+               rdfs:range xsd:string ;
+               rdfs:comment "The academic title of a teacher."@en ;
+               rdfs:label "Academic title"@en .
+
+
+###  http://example.org/uni#country
+:country rdf:type owl:DatatypeProperty ;
+         rdfs:domain :University ;
+         rdfs:range xsd:string ;
+         rdfs:comment "The country in which the university is located."@en ;
+         rdfs:label "Country"@en .
+
+
+###  http://example.org/uni#courseCode
+:courseCode rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Course ;
+            rdfs:range xsd:string ;
+            rdfs:comment "An internal or catalog code used to identify a course."@en ;
+            rdfs:label "Course code"@en .
+
+
+###  http://example.org/uni#courseName
+:courseName rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Course ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The human-readable name of a course."@en ;
+            rdfs:label "Course name"@en .
+
+
+###  http://example.org/uni#employeeId
+:employeeId rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Teacher ;
+            rdfs:range xsd:string ;
+            rdfs:comment "An internal identifier assigned to a teacher as a university employee."@en ;
+            rdfs:label "Employee ID"@en .
+
+
+###  http://example.org/uni#hasCredits
+:hasCredits rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Course ;
+            rdfs:range xsd:integer ;
+            rdfs:comment "The number of academic credits awarded for completing a course."@en ;
+            rdfs:label "Has credits"@en .
+
+
+###  http://example.org/uni#pragramName
+:pragramName rdf:type owl:DatatypeProperty ;
+             rdfs:domain :StudyProgram ;
+             rdfs:range xsd:string ;
+             rdfs:comment "The official name of a study program."@en ;
+             rdfs:label "Program name"@en .
+
+
+###  http://example.org/uni#requiredCredits
+:requiredCredits rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :StudyProgram ;
+                 rdfs:range xsd:integer ;
+                 rdfs:comment "The total number of credits required to complete a study program."@en ;
+                 rdfs:label "Required credits"@en .
+
+
+###  http://example.org/uni#studentId
+:studentId rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Student ;
+           rdfs:range xsd:string ;
+           rdfs:comment "A unique identifier assigned to a student by the university."@en ;
+           rdfs:label "Student ID"@en .
+
+
+###  http://example.org/uni#studyYear
+:studyYear rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Student ;
+           rdfs:range xsd:integer ;
+           rdfs:comment "The current year of study of a student."@en ;
+           rdfs:label "Study year"@en .
+
+
+###  http://example.org/uni#universityName
+:universityName rdf:type owl:DatatypeProperty ;
+                rdfs:domain :University ;
+                rdfs:range xsd:string ;
+                rdfs:comment "The official name of a university."@en ;
+                rdfs:label "University name"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/uni#Course
+:Course rdf:type owl:Class ;
+        rdfs:subClassOf schema:Course ;
+        rdfs:comment "An academic course offered by a university."@en ;
+        rdfs:label "Course"@en .
+
+
+###  http://example.org/uni#Student
+:Student rdf:type owl:Class ;
+         rdfs:subClassOf schema:Person ;
+         rdfs:comment "A student enrolled at a university."@en ;
+         rdfs:label "Student"@en .
+
+
+###  http://example.org/uni#StudyProgram
+:StudyProgram rdf:type owl:Class ;
+              rdfs:comment "A structured study program consisting of multiple courses."@en ;
+              rdfs:label "Study program"@en .
+
+
+###  http://example.org/uni#Teacher
+:Teacher rdf:type owl:Class ;
+         rdfs:subClassOf schema:Person ;
+         rdfs:comment "A person responsible for teaching one or more university courses."@en ;
+         rdfs:label "Teacher"@en .
+
+
+###  http://example.org/uni#University
+:University rdf:type owl:Class ;
+            rdfs:comment "An educational institution offering study programs and courses."@en ;
+            rdfs:label "University"@en .
+
+
+###  https://schema.org/Course
+schema:Course rdf:type owl:Class .
+
+
+###  https://schema.org/Person
+schema:Person rdf:type owl:Class .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
